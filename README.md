@@ -1,7 +1,7 @@
 # unclank
 
 Turns a folder of Markdown into a fast, plain HTML website. For blogs, portfolios, documentation
-and project pages.
+and project pages. **[Read the documentation](https://unclank.mintlify.site)**
 
 - **One program.** About 5 MB, with nothing else to install: no Node, Python or Pandoc.
 - **No CMS.** The site is a folder of text files. There is no database and no admin page.
