@@ -1,0 +1,12 @@
+<div class="profile">
+{{{avatar.avatar}}}
+<div>
+<h1>{{title}}</h1>
+{{>parts/role-and-links}}
+</div>
+</div>
+{{>parts/body}}
+{{#items.length}}
+<h2>{{t.work}}</h2>
+{{>blocks/list}}
+{{/items.length}}

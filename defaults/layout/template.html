@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="{{site.lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{#home}}{{site.title}}{{/home}}{{^home}}{{title}} - {{site.title}}{{/home}}</title>
+{{#css}}
+<style>
+{{{css}}}</style>
+{{/css}}
+{{#favicon}}
+<link rel="icon" href="{{favicon}}">
+{{/favicon}}
+{{^favicon}}
+<link rel="icon" href="data:,">
+{{/favicon}}
+{{#page_css}}
+<link rel="stylesheet" href="{{page_css}}">
+{{/page_css}}
+{{#feeds}}
+<link rel="alternate" type="application/rss+xml" title="{{site.title}}" href="{{.}}">
+{{/feeds}}
+{{#summary}}
+<meta name="description" content="{{summary}}">
+<meta property="og:description" content="{{summary}}">
+{{/summary}}
+{{#draft}}
+<meta name="robots" content="noindex">
+{{/draft}}
+<meta property="og:title" content="{{title}}">
+<meta property="og:type" content="{{#date}}article{{/date}}{{^date}}website{{/date}}">
+<meta property="og:url" content="{{address}}">
+{{#preview}}
+<meta property="og:image" content="{{preview}}">
+{{/preview}}
+</head>
+<body>
+<header>
+{{#home}}
+<h1 class="site">{{site.title}}</h1>
+{{#site.description}}
+<p class="tagline">{{site.description}}</p>
+{{/site.description}}
+{{/home}}
+{{^home}}
+<p class="site"><a href="/index.md">{{site.title}}</a></p>
+{{/home}}
+<nav aria-label="{{t.main_menu}}">
+{{{nav}}}</nav>
+</header>
+<main>
+{{{content}}}
+</main>
+<footer>
+{{{footer}}}</footer>
+</body>
+</html>

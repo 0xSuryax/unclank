@@ -1,0 +1,21 @@
+<article>
+<h1>{{title}}</h1>
+{{>parts/byline}}
+{{>parts/series}}
+{{>parts/body}}
+{{#authors.length}}
+<footer class="authors">
+<ul class="people">
+{{#authors}}
+<li>
+{{{avatar.byline}}}
+<div>
+<h2><a href="{{href}}">{{title}}</a></h2>
+{{>parts/role-and-links}}
+</div>
+</li>
+{{/authors}}
+</ul>
+</footer>
+{{/authors.length}}
+</article>

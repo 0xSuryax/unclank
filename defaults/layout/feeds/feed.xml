@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+<title>{{site.title}}</title>
+<link>{{site_address}}</link>
+<description>{{#site.description}}{{site.description}}{{/site.description}}{{^site.description}}{{site.title}}{{/site.description}}</description>
+<atom:link href="{{feed_address}}" rel="self" type="application/rss+xml"/>
+{{#items}}
+<item>
+<title>{{title}}</title>
+<link>{{address}}</link>
+<guid>{{address}}</guid>
+<pubDate>{{date_rfc822}}</pubDate>
+{{#authors}}
+<dc:creator>{{title}}</dc:creator>
+{{/authors}}
+<description>{{feed_body}}</description>
+</item>
+{{/items}}
+</channel>
+</rss>

@@ -1,0 +1,9 @@
+{{! A plain list of links, for documentation. }}
+<ul>
+{{#items}}
+<li><a href="{{href}}">{{title}}</a>{{#description}}: {{description}}{{/description}}</li>
+{{/items}}
+</ul>
+{{^items}}
+<p>{{t.empty}}</p>
+{{/items}}

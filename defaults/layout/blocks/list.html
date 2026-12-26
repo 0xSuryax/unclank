@@ -1,0 +1,24 @@
+{{! Entries along a dated line. }}
+{{#items.length}}
+<div class="timeline">
+{{#items}}
+<article>
+{{#date}}
+<time datetime="{{date}}">{{date}}</time>
+{{/date}}
+<div>
+<h{{level}}><a href="{{href}}">{{title}}</a></h{{level}}>
+{{#description}}
+<p>{{description}}</p>
+{{/description}}
+{{#has_byline}}
+<p class="meta">{{>parts/credits}}</p>
+{{/has_byline}}
+</div>
+</article>
+{{/items}}
+</div>
+{{/items.length}}
+{{^items.length}}
+<p>{{t.empty}}</p>
+{{/items.length}}

@@ -1,0 +1,17 @@
+{{#toc.length}}
+<div class="with-toc">
+<details class="toc" open>
+<summary>{{t.contents}}</summary>
+<ul>
+{{#toc}}
+<li><a href="#{{id}}">{{text}}</a>{{#children.length}}<ul>{{#children}}<li><a href="#{{id}}">{{text}}</a></li>{{/children}}</ul>{{/children.length}}</li>
+{{/toc}}
+</ul>
+</details>
+<div>
+{{{body}}}</div>
+</div>
+{{/toc.length}}
+{{^toc.length}}
+{{{body}}}
+{{/toc.length}}

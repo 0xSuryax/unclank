@@ -1,0 +1,1 @@
+[RSS](/posts/feed.xml)

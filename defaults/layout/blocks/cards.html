@@ -1,0 +1,17 @@
+{{! Entries as a grid, each with its image if it has one. }}
+{{#items.length}}
+<div class="cards">
+{{#items}}
+<article>
+{{{image.card}}}
+<h{{level}}><a href="{{href}}">{{title}}</a></h{{level}}>
+{{#description}}
+<p>{{description}}</p>
+{{/description}}
+</article>
+{{/items}}
+</div>
+{{/items.length}}
+{{^items.length}}
+<p>{{t.empty}}</p>
+{{/items.length}}

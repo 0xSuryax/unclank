@@ -1,0 +1,2 @@
+# The built-in files are compiled in, and have to be the same everywhere.
+* text=auto eol=lf

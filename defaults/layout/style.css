@@ -1,0 +1,114 @@
+/* Colours, fonts and main sizes are variables, set in config/theme.cfg. */
+:root { color-scheme: var(--scheme); }
+* { box-sizing: border-box; }
+body {
+  max-width: var(--page); margin: 0 auto; padding: 1.5rem 1rem 3rem;
+  background: var(--bg); color: var(--text);
+  font: var(--font-size)/1.5 var(--font); overflow-wrap: break-word;
+}
+a { color: var(--link); text-decoration: underline 1px; text-underline-offset: 0.15em; }
+a:hover, .site a:hover, a[aria-current]:hover { background: var(--accent); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--link); color: var(--bg); }
+h1, h2, h3, h4 { font-weight: normal; line-height: 1.2; margin: 2rem 0 0.75rem; }
+h1 { font-size: 2.25rem; margin-top: 0; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.3rem; }
+h4 { font-size: var(--font-size); font-weight: bold; }
+main p, main figure, main pre, main > ul, main > ol, main > blockquote, article > ul, article > ol { max-width: var(--column); }
+.meta, figcaption, footer { color: var(--muted); font-size: 0.9375rem; }
+
+/* Header and footer */
+body > header { border-bottom: 1px solid var(--line); margin-bottom: 2rem; }
+.site { font-size: 1.5rem; margin: 0; }
+h1.site { font-size: 2.25rem; }
+.site a { color: inherit; text-decoration: none; }
+.tagline { color: var(--muted); font-size: 1.125rem; margin: 0.25rem 0 0; }
+header nav a { margin-right: 1.25rem; }
+a[aria-current] { color: var(--accent); text-decoration: none; }
+body > footer { border-top: 1px solid var(--line); margin-top: 3rem; }
+
+/* People. */
+.people { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: 1.5rem 1rem; }
+.people li, .profile { display: flex; gap: 1rem; align-items: center; }
+.people li > div, .profile > div { min-width: 0; }
+.people img, .profile img { flex: none; width: var(--avatar); height: var(--avatar); object-fit: cover; border: 1px solid var(--line); border-radius: var(--avatar-radius); box-sizing: content-box; }
+.people img.gif, .profile img.gif { image-rendering: pixelated; }
+.people h2, .people h3, .people p, .profile h1, .profile p { margin: 0 0 0.25rem; }
+.people h2, .people h3 { font-size: 1.25rem; }
+.links { line-height: 1.6rem; } /* keeps tap targets apart */
+.links a { margin-right: 0.75rem; }
+.people .links { font-size: 0.9375rem; }
+@media (min-width: 40rem) {
+  .people .links a { display: table; margin: 0; } /* one per line beside the avatar */
+  .authors .people .links a { display: inline; margin-right: 0.5rem; }
+}
+.profile { margin-bottom: 1.5rem; }
+.authors { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1.5rem; }
+.authors .people { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.authors .people img { width: var(--avatar-small); height: var(--avatar-small); image-rendering: auto; }
+.authors .people h2 { font-size: 1.2rem; }
+
+/* Dated list */
+.timeline article { display: grid; grid-template-columns: 7rem 1fr; }
+.timeline article > time { color: var(--muted); font-size: 0.9375rem; line-height: 1.6rem; }
+.timeline article > div { grid-column: 2; position: relative; border-left: 2px solid var(--line); padding: 0 0 1.75rem 1.25rem; }
+.timeline article > div::before { content: ""; position: absolute; left: -7px; top: 0.45rem; width: 12px; height: 12px; background: var(--accent); border: 2px solid var(--bg); }
+.timeline h2, .timeline h3 { font-size: 1.3rem; margin: 0; }
+.timeline p { margin: 0.25rem 0 0; }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); gap: 1rem; }
+.cards article { background: var(--panel); border: 1px solid var(--line); padding: 0.75rem; }
+.cards img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 0.75rem; }
+.cards h2, .cards h3 { font-size: 1.2rem; margin: 0; }
+.cards p { margin: 0.25rem 0 0; }
+
+/* Articles */
+.with-toc > div { min-width: 0; }
+.with-toc > div > :first-child { margin-top: 0; }
+.toc, .series { background: var(--panel); border: 1px solid var(--line); padding: 0.75rem 1rem; margin-bottom: 1.5rem; }
+.toc { font-size: 0.9375rem; }
+.toc summary { font-size: 1.2rem; cursor: pointer; }
+.toc ul { margin: 0.5rem 0 0; padding-left: 1.1rem; }
+.toc li { margin-bottom: 0.25rem; }
+.series > * { margin: 0.25rem 0; }
+@media (min-width: 60rem) {
+  .with-toc { display: grid; grid-template-columns: 15rem minmax(0, var(--column)); gap: 2rem; }
+  .toc { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow: auto; }
+}
+
+/* Media, code, tables */
+img, video, iframe { max-width: 100%; height: auto; }
+iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+audio { width: 100%; }
+figure { margin: 1.5rem 0; }
+figcaption { margin-top: 0.25rem; }
+code { font-family: var(--code-font); font-size: 0.8125em; background: var(--inline-code); padding: 0.1em 0.3em; }
+pre { background: var(--panel); border: 1px solid var(--line); padding: 0.75rem 1rem; overflow-x: auto; line-height: 1.45; tab-size: 4; }
+pre code, figcaption code { background: none; padding: 0; }
+figcaption + pre { margin-top: 0.25rem; }
+blockquote { margin: 1rem 0; padding: 0.25rem 1rem; background: var(--panel); border: 1px solid var(--line); }
+table { display: block; overflow-x: auto; border-collapse: collapse; }
+th, td { border: 1px solid var(--line); padding: 0.3rem 0.6rem; text-align: left; }
+mark { background: var(--marked-line); color: inherit; box-shadow: -3px 0 var(--accent); }
+.footnotes { border-top: 1px solid var(--line); margin-top: 2rem; font-size: 0.9375rem; }
+hr { border: 0; border-top: 1px solid var(--line); }
+
+.c { color: var(--muted); }
+.k, .f, .del { color: var(--link); }
+.s, .n, .ins { color: var(--accent); }
+
+@media (max-width: 40rem) {
+  h1, h1.site { font-size: 1.625rem; }
+  h2 { font-size: 1.4rem; }
+  h3, .timeline h2, .timeline h3, .site { font-size: 1.125rem; }
+  header nav a { margin-right: 0.4rem; }
+  .people img, .profile img { width: var(--avatar-phone); height: var(--avatar-phone); }
+  .profile h1 { font-size: 1.5rem; }
+  .people .links, .profile .links { font-size: 0.875rem; }
+  .links a { margin-right: 0.25rem; }
+  .timeline article { display: block; border-left: 2px solid var(--line); padding: 0 0 1.5rem 1rem; }
+  .timeline article > div { border: 0; padding: 0; }
+  .timeline article > div::before { display: none; }
+}

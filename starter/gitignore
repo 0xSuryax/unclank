@@ -1,0 +1,5 @@
+public/
+.preview/
+.build-*/
+.cache/
+.DS_Store

@@ -1,0 +1,52 @@
+[package]
+name = "unclank"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Turns a folder of Markdown into a fast, plain HTML website"
+repository = "https://github.com/0xSuryax/unclank"
+readme = "README.md"
+keywords = ["static-site", "markdown", "blog", "generator", "html"]
+categories = ["command-line-utilities", "web-programming"]
+
+[dependencies]
+comrak = { version = "1.4.0", default-features = false }
+fast_image_resize = "6.2.0"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+moxcms = "0.8"
+regex = "1.13.2"
+syntect = { version = "5.3.0", default-features = false, features = ["parsing", "regex-fancy"] }
+two-face = { version = "0.5.3", default-features = false, features = ["syntect-fancy"] }
+webp = { version = "0.3.1", default-features = false }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# Pixel sizes and qualities move between number types all the time, in ranges checked beforehand.
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+too_many_lines = "allow"
+# Patterns and constants sit next to the one place that uses them.
+items_after_statements = "allow"
+similar_names = "allow"
+# Endings that mean something, such as .md, are lower case by definition.
+case_sensitive_file_extension_comparisons = "allow"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Quick to compile, for working on unclank itself: cargo build --profile fast
+[profile.fast]
+inherits = "release"
+opt-level = 2
+lto = false
+codegen-units = 16
+incremental = true

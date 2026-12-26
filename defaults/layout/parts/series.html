@@ -1,0 +1,10 @@
+{{#series_parts.length}}
+<nav class="series" aria-label="{{t.series}}">
+<p>{{t.series}}: {{series}}</p>
+<ol>
+{{#series_parts}}
+<li>{{#current}}<strong>{{title}}</strong>{{/current}}{{^current}}<a href="{{href}}">{{title}}</a>{{/current}}</li>
+{{/series_parts}}
+</ol>
+</nav>
+{{/series_parts.length}}

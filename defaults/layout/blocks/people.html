@@ -1,0 +1,11 @@
+<ul class="people">
+{{#items}}
+<li>
+{{{avatar.avatar}}}
+<div>
+<h{{level}}><a href="{{href}}">{{title}}</a></h{{level}}>
+{{>parts/role-and-links}}
+</div>
+</li>
+{{/items}}
+</ul>

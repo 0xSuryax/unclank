@@ -1,0 +1,11 @@
+{{#series}}
+<h{{level}}>{{name}}</h{{level}}>
+<ol>
+{{#items}}
+<li><a href="{{href}}">{{title}}</a></li>
+{{/items}}
+</ol>
+{{/series}}
+{{^series}}
+<p>{{t.empty}}</p>
+{{/series}}
