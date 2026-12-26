@@ -13,7 +13,7 @@ pub const DEFAULTS: &[(&str, &str)] = embed!("defaults":
     "layout/blocks/series.html", "layout/blocks/tags.html",
     "layout/feeds/feed.xml", "layout/feeds/sitemap.xml",
     "layout/media/audio.html", "layout/media/embed.html", "layout/media/figure.html", "layout/media/loop.html",
-    "layout/media/snippet.html", "layout/media/video.html",
+    "layout/media/row.html", "layout/media/snippet.html", "layout/media/video.html",
     "layout/pages/article.html", "layout/pages/author.html", "layout/pages/home.html", "layout/pages/page.html", "layout/pages/tag.html",
     "layout/parts/body.html", "layout/parts/byline.html", "layout/parts/credits.html", "layout/parts/role-and-links.html", "layout/parts/series.html",
 );

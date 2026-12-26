@@ -1,1 +1,1 @@
-{{#title}}<figure><figcaption><code>{{title}}</code></figcaption>{{/title}}<pre tabindex="0"><code>{{{code}}}</code></pre>{{#title}}</figure>{{/title}}
+{{#fold}}<details class="fold"><summary><code>{{title}}</code></summary>{{/fold}}{{^fold}}{{#title}}<figure><figcaption><code>{{title}}</code></figcaption>{{/title}}{{/fold}}<pre tabindex="0"><code>{{{code}}}</code></pre>{{#fold}}</details>{{/fold}}{{^fold}}{{#title}}</figure>{{/title}}{{/fold}}

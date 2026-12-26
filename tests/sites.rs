@@ -284,6 +284,78 @@ fn media_and_snippets() {
 }
 
 #[test]
+fn notes_and_warnings_become_boxes() {
+    let s = Site::new(&[
+        ("config/text.cfg", "box.note: Hinweis\nbox.info: Info"),
+        (
+            "content/a.md",
+            "---\ntitle: A\n---\n> [!NOTE]\n> Some *text*.\n\n> [!warning] Mind <this>\n>\n> - Hot\n\n> [!INFO]\n> ```c\n> int x;\n> ```\n\n> [!CHALLENGE]\n> Try it.\n\n> Just a quote.\n",
+        ),
+    ]);
+    s.build();
+    has(
+        &s.read("a.html"),
+        &[
+            "<div class=\"box box-note\">\n<p class=\"box-title\">Hinweis</p>\n<p>Some <em>text</em>.</p>\n</div>",
+            "<div class=\"box box-warning\">\n<p class=\"box-title\">Mind &lt;this&gt;</p>\n<ul>",
+            "<div class=\"box box-info\">\n<p class=\"box-title\">Info</p>\n<pre",
+            ">Challenge</p>",
+            "<blockquote>\n<p>Just a quote.",
+        ],
+    );
+    s.write("content/a.md", "---\ntitle: A\n---\n> [!NOTTE]\n> Text.\n");
+    s.fails("content/a.md:4: unknown box [!NOTTE]");
+}
+
+#[test]
+fn snippets_fold_and_have_numbers() {
+    let s = Site::new(&[
+        (
+            "content/a.md",
+            "---\ntitle: A\n---\n```text file=s.txt lines=2-3 mark=1 numbers fold\n```\n",
+        ),
+        ("content/s.txt", "one\ntwo\nthree\nfour\n"),
+    ]);
+    s.build();
+    has(
+        &s.read("a.html"),
+        &[
+            "<details class=\"fold\"><summary><code>s.txt</code></summary><pre",
+            "<span data-n=\"2\"></span><mark>two</mark>\n<span data-n=\"3\"></span>three</code></pre></details>",
+        ],
+    );
+    s.write(
+        "content/a.md",
+        "---\ntitle: A\n---\n```c fold\nint x;\n```\n",
+    );
+    s.fails("fold needs a title");
+}
+
+#[test]
+fn images_in_one_paragraph_share_a_figure() {
+    let png = bytes(noisy(1200, 600), image::ImageFormat::Png);
+    let s = Site::new(&[(
+        "content/a.md",
+        "---\ntitle: A\n---\n![left](a.png)\n![right](b.png \"Both\")\n\nText ![in](a.png) line.\n",
+    )]);
+    for f in ["a.png", "b.png"] {
+        std::fs::write(s.0.join("content").join(f), &png).unwrap();
+    }
+    s.build();
+    let html = s.read("a.html");
+    has(
+        &html,
+        &[
+            "<figure><div class=\"row\"><a href=\"a.png.full.webp\"><img src=\"a.png.row-960w.webp\"",
+            "alt=\"right\"",
+            "</div><figcaption>Both</figcaption></figure>",
+            "Text <",
+        ],
+    );
+    assert_eq!(html.matches("<figure>").count(), 1);
+}
+
+#[test]
 fn social_handles_become_links() {
     let s = Site::new(&[(
         "content/people/ann.md",

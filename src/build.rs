@@ -427,11 +427,11 @@ impl<'a> Site<'a> {
             dir: dirname(&p.src),
             content: &self.content,
             cache: &self.cache,
-            image: &|url, alt, zoom| {
+            image: &|url, slot, alt, zoom| {
                 state
                     .images
                     .borrow_mut()
-                    .tag(&self.infos, media, &p.file(url)?, "text", alt, zoom)
+                    .tag(&self.infos, media, &p.file(url)?, slot, alt, zoom)
             },
             error: &|m, line| {
                 state.errors.borrow_mut().push(format!(
@@ -581,7 +581,7 @@ impl<'a> Site<'a> {
                 return String::new();
             }
             let env = Env {
-                image: &|_, _, _| None,
+                image: &|_, _, _, _| None,
                 error: &|m, _| fail(format!("{name}: {m}")),
                 dir: "",
                 ..env

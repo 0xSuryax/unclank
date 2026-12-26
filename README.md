@@ -84,7 +84,11 @@ Start headings at `##`; the title is already the `#`. Link to pages by their `.m
   images become WebP in several sizes, without metadata such as GPS position. `clip.mp4#loop` plays
   silently on repeat. A YouTube or Vimeo address becomes a player.
 - **Snippets:** a fenced block with a language, plus any of `title="hook.c"`, `mark=3,5-7`,
-  `file=hook.c` (read from a file) and `lines=10-20` (keep only these).
+  `file=hook.c` (read from a file) and `lines=10-20` (keep only these). `numbers` shows line numbers and
+  `fold` hides the code until its title is clicked.
+- **Boxes:** `> [!NOTE] Optional title`, then the text on lines that start with `>`. Also `TIP`, `IMPORTANT`,
+  `WARNING`, `CAUTION` and `CHALLENGE`; add more in `config/text.cfg`.
+- **Side by side:** images in one paragraph share a row and the last caption.
 - **Blocks,** alone on a line: `{{list posts}}`, `{{list posts 10}}`, `{{cards projects}}`,
   `{{index docs}}`, `{{people team}}`, `{{series}}`, `{{tags}}`.
 - **HTML** passes straight through. An `<img>` written this way is not converted, and keeps its metadata.

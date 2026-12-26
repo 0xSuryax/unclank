@@ -28,8 +28,8 @@ pub struct Env<'a> {
     pub content: &'a Path,
     /// Where finished highlighting is kept between builds.
     pub cache: &'a Path,
-    /// (address, alternative text, may link to the full size) -> <img>
-    pub image: &'a dyn Fn(&str, &str, bool) -> Option<String>,
+    /// (address, place in config/media.cfg, alternative text, may link to the full size) -> <img>
+    pub image: &'a dyn Fn(&str, &str, &str, bool) -> Option<String>,
     /// (message, line of the Markdown, from 1)
     pub error: &'a dyn Fn(String, usize),
 }
@@ -72,8 +72,13 @@ fn options() -> Options<'static> {
 }
 
 fn plain(node: Node<'_>) -> String {
+    node.children().map(|n| words(n)).collect()
+}
+
+/// The text of a node and everything in it.
+fn words(node: Node<'_>) -> String {
     let mut out = String::new();
-    for n in node.descendants().skip(1) {
+    for n in node.descendants() {
         match &n.data().value {
             NodeValue::Text(t) => out.push_str(t),
             NodeValue::Code(c) => out.push_str(&c.literal),
@@ -82,6 +87,88 @@ fn plain(node: Node<'_>) -> String {
         }
     }
     out
+}
+
+/// Images alone in one paragraph: shown side by side, under the last caption given.
+fn row(images: &[Node<'_>], env: &Env) -> Result<String, String> {
+    let (mut media_html, mut caption) = (String::new(), String::new());
+    for node in images {
+        if let NodeValue::Image(link) = &node.data().value {
+            media_html += &media(&link.url, &plain(node), "row", env)?;
+            if !link.title.is_empty() {
+                caption.clone_from(&link.title);
+            }
+        }
+    }
+    let html = env
+        .templates
+        .render("media/row", &[&Map(vec![("media", media_html.into())])])?;
+    figure(html.trim_end(), &caption, env)
+}
+
+/// Turns a quote that starts with [!NOTE] into a box.
+/// The kinds are the words in config/text.cfg that start with "box.".
+fn boxed<'a>(quote: Node<'a>, arena: &'a Arena<'a>, env: &Env) -> Result<(), String> {
+    let Some(first) = quote
+        .first_child()
+        .filter(|n| matches!(n.data().value, NodeValue::Paragraph))
+    else {
+        return Ok(());
+    };
+    let line: Vec<Node> = first
+        .children()
+        .take_while(|n| !matches!(n.data().value, NodeValue::SoftBreak | NodeValue::LineBreak))
+        .collect();
+    let text: String = line
+        .iter()
+        .map(|n| match &n.data().value {
+            NodeValue::HtmlInline(html) => html.clone(), // a title such as "vector<int>"
+            _ => words(n),
+        })
+        .collect();
+    let Some((kind, title)) = text.strip_prefix("[!").and_then(|t| t.split_once(']')) else {
+        return Ok(());
+    };
+    let name = kind.to_lowercase();
+    let Some(word) = env.cfg.text.get(&format!("box.{name}")) else {
+        let mut known: Vec<String> = env
+            .cfg
+            .text
+            .keys()
+            .filter_map(|k| Some(k.strip_prefix("box.")?.to_uppercase()))
+            .collect();
+        known.sort();
+        return Err(format!(
+            "unknown box [!{kind}] (known: {}; add more in config/text.cfg)",
+            known.join(", ")
+        ));
+    };
+    let title = match title.trim() {
+        "" => word,
+        own => own,
+    };
+    let open = format!(
+        "<div class=\"box box-{}\">\n<p class=\"box-title\">{}</p>",
+        esc(&name),
+        esc(title)
+    );
+    let html = |text: String| arena.alloc(NodeValue::HtmlBlock(NodeHtmlBlock::new(text)).into());
+    for node in line {
+        node.detach();
+    }
+    if let Some(line_break) = first.first_child() {
+        line_break.detach();
+    }
+    if first.first_child().is_none() {
+        first.detach();
+    }
+    quote.insert_before(html(open));
+    for child in quote.children().collect::<Vec<_>>() {
+        quote.insert_before(child);
+    }
+    quote.insert_before(html("</div>".into()));
+    quote.detach();
+    Ok(())
 }
 
 pub fn render(source: &str, env: &Env) -> (String, Vec<Heading>) {
@@ -93,6 +180,29 @@ pub fn render(source: &str, env: &Env) -> (String, Vec<Heading>) {
         let line = node.data().sourcepos.start.line;
         let value = node.data().value.clone();
         match value {
+            NodeValue::BlockQuote => {
+                boxed(node, &arena, env).unwrap_or_else(|e| (env.error)(e, line));
+            }
+            NodeValue::Paragraph => {
+                let children: Vec<Node> = node.children().collect();
+                let (images, rest): (Vec<Node>, Vec<Node>) = children
+                    .iter()
+                    .copied()
+                    .partition(|n| matches!(n.data().value, NodeValue::Image(_)));
+                if images.len() < 2 || rest.iter().any(|n| !words(n).trim().is_empty()) {
+                    continue;
+                }
+                let html = row(&images, env).unwrap_or_else(|e| {
+                    (env.error)(e, line);
+                    String::new()
+                });
+                for child in children {
+                    child.detach();
+                }
+                node.data_mut().value = NodeValue::HtmlBlock(NodeHtmlBlock::new(html));
+            }
+            // Already shown in a row.
+            NodeValue::Image(_) if node.parent().is_none() => {}
             NodeValue::CodeBlock(c) if c.fenced => {
                 let html = snippet(&c.info, &c.literal, env).unwrap_or_else(|e| {
                     (env.error)(e, line);
@@ -108,7 +218,11 @@ pub fn render(source: &str, env: &Env) -> (String, Vec<Heading>) {
                         && node.previous_sibling().is_none()
                         && node.next_sibling().is_none()
                 });
-                let html = media(&link.url, &link.title, &alt, parent.is_some(), env)
+                let html = media(&link.url, &alt, "text", env)
+                    .and_then(|html| match parent {
+                        Some(_) => figure(&html, &link.title, env),
+                        None => Ok(html),
+                    })
                     .unwrap_or_else(|e| {
                         (env.error)(e, line);
                         String::new()
@@ -147,7 +261,8 @@ fn inline(text: &str) -> String {
         .to_string()
 }
 
-fn media(url: &str, title: &str, alt: &str, figure: bool, env: &Env) -> Result<String, String> {
+/// An image, video, sound or player. `slot` is the place it appears, as in config/media.cfg.
+fn media(url: &str, alt: &str, slot: &str, env: &Env) -> Result<String, String> {
     let m = &env.cfg.media;
     let show = |name: &str, src: &str| {
         env.templates
@@ -162,7 +277,7 @@ fn media(url: &str, title: &str, alt: &str, figure: bool, env: &Env) -> Result<S
         .embeds
         .iter()
         .find_map(|e| Some(e.to.replace("{id}", e.pattern.captures(url)?.get(1)?.as_str())));
-    let html = if let Some(src) = embed {
+    Ok(if let Some(src) = embed {
         show("embed", &src)?
     } else if m.video.contains(&ext) {
         match url.strip_suffix("#loop") {
@@ -172,12 +287,12 @@ fn media(url: &str, title: &str, alt: &str, figure: bool, env: &Env) -> Result<S
     } else if m.audio.contains(&ext) {
         show("audio", url)?
     } else {
-        (env.image)(url, alt, figure)
+        (env.image)(url, slot, alt, true)
             .unwrap_or_else(|| format!("<img src=\"{}\" alt=\"{}\">", esc(url), esc(alt)))
-    };
-    if !figure {
-        return Ok(html);
-    }
+    })
+}
+
+fn figure(media: &str, title: &str, env: &Env) -> Result<String, String> {
     let caption = if title.is_empty() {
         String::new()
     } else {
@@ -186,7 +301,7 @@ fn media(url: &str, title: &str, alt: &str, figure: bool, env: &Env) -> Result<S
     env.templates.render(
         "media/figure",
         &[&Map(vec![
-            ("media", html.into()),
+            ("media", media.into()),
             ("caption", caption.into()),
         ])],
     )
@@ -205,7 +320,7 @@ fn ranges(spec: &str) -> Result<Vec<(usize, usize)>, String> {
         .collect()
 }
 
-/// ```c title="hook.c" file=hook.c lines=10-20 mark=3,5-7
+/// ```c title="hook.c" file=hook.c lines=10-20 mark=3,5-7 numbers fold
 fn snippet(info: &str, literal: &str, env: &Env) -> Result<String, String> {
     static OPTION: LazyLock<Regex> =
         LazyLock::new(|| Regex::new(r#"([^\s=]+)=(?:"([^"]*)"|(\S+))|(\S+)"#).unwrap());
@@ -213,6 +328,7 @@ fn snippet(info: &str, literal: &str, env: &Env) -> Result<String, String> {
     let first = info.split_whitespace().next().unwrap_or("");
     let lang = if first.contains('=') { "" } else { first };
     let (mut title, mut file, mut lines, mut mark) = (None, None, None, None);
+    let (mut numbers, mut fold) = (false, false);
     for m in OPTION.captures_iter(&info[lang.len()..]) {
         let value = m.get(2).or(m.get(3)).map(|v| v.as_str().to_string());
         match m.get(1).map_or("", |k| k.as_str()) {
@@ -220,9 +336,11 @@ fn snippet(info: &str, literal: &str, env: &Env) -> Result<String, String> {
             "file" => file = value,
             "lines" => lines = value,
             "mark" => mark = value,
+            "" if &m[0] == "numbers" => numbers = true,
+            "" if &m[0] == "fold" => fold = true,
             _ => {
                 return Err(format!(
-                    "unknown snippet option \"{}\" (known: title, file, lines, mark)",
+                    "unknown snippet option \"{}\" (known: title, file, lines, mark, numbers, fold)",
                     m.get(1).or(m.get(4)).map_or("", |k| k.as_str())
                 ));
             }
@@ -247,6 +365,7 @@ fn snippet(info: &str, literal: &str, env: &Env) -> Result<String, String> {
     }
     let mut code = code.strip_suffix('\n').unwrap_or(&code).to_string();
     let inside = |r: &[(usize, usize)], n: usize| r.iter().any(|(a, b)| (*a..=*b).contains(&n));
+    let mut shown: Vec<usize> = (1..=code.split('\n').count()).collect();
     if let Some(spec) = &lines {
         let keep = ranges(spec)?;
         let count = code.split('\n').count();
@@ -260,6 +379,7 @@ fn snippet(info: &str, literal: &str, env: &Env) -> Result<String, String> {
             .map(|(_, l)| l)
             .collect::<Vec<_>>()
             .join("\n");
+        shown.retain(|n| inside(&keep, *n));
     }
     let mut out = highlight_cached(&code, lang, env)?;
     if let Some(spec) = &mark {
@@ -270,9 +390,17 @@ fn snippet(info: &str, literal: &str, env: &Env) -> Result<String, String> {
             }
         }
     }
+    if numbers {
+        for (line, n) in out.iter_mut().zip(&shown) {
+            line.insert_str(0, &format!("<span data-n=\"{n}\"></span>"));
+        }
+    }
     let title = title
         .or_else(|| file.map(|f| basename(&f).to_string()))
         .unwrap_or_default();
+    if fold && title.is_empty() {
+        return Err("fold needs a title to click on; add title=\"...\"".into());
+    }
     Ok(env
         .templates
         .render(
@@ -280,6 +408,7 @@ fn snippet(info: &str, literal: &str, env: &Env) -> Result<String, String> {
             &[&Map(vec![
                 ("code", out.join("\n").into()),
                 ("title", title.into()),
+                ("fold", fold.into()),
             ])],
         )?
         .trim_end()

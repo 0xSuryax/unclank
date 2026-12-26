@@ -34,6 +34,8 @@ int hook(void) {
 | `mark=3,5-7` | Marks lines, counted from the first one shown |
 | `file=hook.c` | Reads the code from a file, relative to the page |
 | `lines=10-20` | Keeps only these lines |
+| `numbers` | Shows line numbers. They are not copied with the code |
+| `fold` | Hides the code until the reader clicks its title |
 
 ## Code from a file
 
@@ -46,6 +48,18 @@ Showing part of a real file keeps a post from drifting away from its code:
 
 The file must be inside `content/`. It is published too, so you can link to it. Without a `title`,
 the file name is shown.
+
+With `numbers`, the lines keep the numbers they have in the file.
+
+## Long code
+
+`fold` keeps long code out of the way. It needs a title or a file name to click on, and no JavaScript:
+
+````markdown
+```c title="full listing" fold numbers
+int main(void) { return 0; }
+```
+````
 
 ## Diffs
 

@@ -48,6 +48,33 @@ Start headings at `##`, because the title is already the first-level heading. Do
 
 HTML in a page is passed straight through.
 
+## Boxes
+
+Start a quote with a kind to turn it into a box, as on GitHub:
+
+```markdown
+> [!NOTE]
+> Worth knowing.
+
+> [!WARNING] Back up first
+> This erases the disk.
+```
+
+The kinds are `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION` and `CHALLENGE`, an exercise for the
+reader. Text after the kind replaces the title. Markdown works inside.
+
+To add a kind, or change a standard title, use `config/text.cfg`:
+
+```text config/text.cfg
+box.info: Info
+```
+
+`> [!INFO]` now works. To give it a colour, add this to your stylesheet:
+
+```css
+.box-info { --box: var(--accent); }
+```
+
 ## Links
 
 Link to a page by its `.md` file. Addresses that start with `/` begin at `content/`.

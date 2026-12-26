@@ -25,8 +25,8 @@ Put the full-size PNG, JPEG, WebP or GIF next to the page. When the site is buil
 - sets width and height, so the page does not jump while loading
 - loads images further down the page only when they are needed
 
-An image wider than 1472 pixels, the largest size made for a page, links to a full-size version. PNG screenshots stay pixel-exact unless
-that would make them much larger.
+An image wider than 1472 pixels, the largest size made for a page, links to a full-size version. Side by
+side, that is 960 pixels. PNG screenshots stay pixel-exact unless that would make them much larger.
 
 SVG files, animated WebP and animated PNG are published as they are.
 
@@ -34,6 +34,18 @@ SVG files, animated WebP and animated PNG are published as they are.
   An image written as an HTML `<img>` tag, or linked to directly, is not converted. The original is
   published, including its metadata.
 </Warning>
+
+## Side by side
+
+Put images in one paragraph, with nothing between them, to show them next to each other. The last
+caption is for all of them:
+
+```markdown
+![The leaf before](before.png)
+![The leaf after](after.png "Before and after watering")
+```
+
+On a narrow screen they go below each other. This works for videos too.
 
 ## Video and audio
 
