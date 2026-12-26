@@ -97,11 +97,15 @@ pre code, figcaption code { background: none; padding: 0; }
 [data-n]::before { content: attr(data-n); display: inline-block; min-width: 1.6em; margin-right: 1.2em; text-align: right; color: var(--muted); user-select: none; }
 figcaption + pre { margin-top: 0.25rem; }
 blockquote { margin: 1rem 0; padding: 0.25rem 1rem; background: var(--panel); border: 1px solid var(--line); }
-.box { --box: var(--link); margin: 1.5rem 0; padding: 0 1rem 0.25rem; max-width: var(--column); background: color-mix(in srgb, var(--box) 8%, var(--bg)); border: 1px solid var(--box); }
-.box-warning, .box-caution { --box: var(--accent); }
-.box-challenge { --box: var(--text); }
+.box { --box: var(--link); --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.3 8.5h2.6V17h-2.6zM12 6.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z'/%3E%3C/svg%3E"); margin: 1.5rem 0; padding: 0 1rem 0.25rem; max-width: var(--column); background: color-mix(in srgb, var(--box) 8%, var(--bg)); border: 1px solid var(--box); }
+.box-tip { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1.5a7 7 0 0 0-4 12.7V17h8v-2.8a7 7 0 0 0-4-12.7zM8.5 18.5h7V20h-7zM10 21h4v1.5h-4z'/%3E%3C/svg%3E"); }
+.box-warning, .box-caution { --box: var(--accent); --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2 1 21.5h22zm-1.3 7h2.6v6h-2.6zM12 16.2a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z'/%3E%3C/svg%3E"); }
+.box-challenge { --box: var(--text); --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M5 2h2v1.5h13l-3.5 5 3.5 5H7V22H5z'/%3E%3C/svg%3E"); }
 .box > * { margin: 0.75rem 0; }
 .box > .box-title { margin: 0 -1rem; padding: 0.3rem 1rem; background: var(--box); color: var(--bg); font-weight: bold; }
+.box-title::before { content: ""; display: inline-block; width: 1.1em; height: 1.1em; margin-right: 0.5em; vertical-align: -0.2em; background: currentColor; mask: var(--icon) center / contain no-repeat; }
+.box-important > .box-title::before { transform: rotate(180deg); } /* the i becomes an exclamation mark */
+@media (forced-colors: active) { .box-title::before { forced-color-adjust: none; background: CanvasText; } }
 table { display: block; overflow-x: auto; border-collapse: collapse; }
 th, td { border: 1px solid var(--line); padding: 0.3rem 0.6rem; text-align: left; }
 mark { background: var(--marked-line); color: inherit; box-shadow: -3px 0 var(--accent); }
