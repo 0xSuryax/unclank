@@ -11,7 +11,11 @@ and project pages. **[Read the documentation](https://unclank.mintlify.site)**
 
 ## Install
 
-With [Rust](https://rustup.rs) 1.89 or newer and a C compiler:
+Download the program for Linux, macOS or Windows from the
+[releases page](https://github.com/0xSuryax/unclank/releases/latest), and put it in a folder on your
+`PATH`. The [installation page](https://unclank.mintlify.site/installation) has the commands.
+
+Or compile it, with [Rust](https://rustup.rs) 1.89 or newer and a C compiler:
 
     cargo install --git https://github.com/0xSuryax/unclank
 
@@ -115,6 +119,9 @@ always keeps the last good version.
 
 All three run on every push, on Linux, macOS and Windows. Commit messages follow
 [Conventional Commits](https://www.conventionalcommits.org): `feat: add a gallery block`.
+
+To publish a release, change `version` in `Cargo.toml`, commit, and push a matching tag such as
+`v0.2.0`. GitHub builds the programs and publishes them.
 
 `defaults/` holds the built-in files and `starter/` what `unclank init` writes. A new file in either
 has to be listed in `src/files.rs`.

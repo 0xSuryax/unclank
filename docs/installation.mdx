@@ -1,12 +1,83 @@
 ---
 title: "Installation"
-description: "Install unclank with Rust's package manager."
+description: "Download unclank for macOS, Linux or Windows, or compile it."
 ---
 
-unclank is installed from source. You need:
+unclank is one file. Download it, and put it where your terminal finds programs.
 
-- [Rust](https://rustup.rs) 1.89 or newer
-- a C compiler, which Rust itself usually needs too
+<Tabs>
+  <Tab title="macOS">
+    Apple silicon (M1 and newer):
+
+    ```bash
+    curl -fLO https://github.com/0xSuryax/unclank/releases/latest/download/unclank-macos-arm64.tar.gz
+    tar xzf unclank-macos-arm64.tar.gz
+    sudo mkdir -p /usr/local/bin
+    sudo mv unclank-macos-arm64/unclank /usr/local/bin/
+    ```
+
+    Intel:
+
+    ```bash
+    curl -fLO https://github.com/0xSuryax/unclank/releases/latest/download/unclank-macos-x64.tar.gz
+    tar xzf unclank-macos-x64.tar.gz
+    sudo mkdir -p /usr/local/bin
+    sudo mv unclank-macos-x64/unclank /usr/local/bin/
+    ```
+
+    <Note>
+      The program is not signed with an Apple certificate. If you download it with a browser, macOS
+      refuses to open it. Use the commands above, or run
+      `xattr -d com.apple.quarantine unclank` on the downloaded file.
+    </Note>
+  </Tab>
+  <Tab title="Linux">
+    The program works on any distribution. For Intel and AMD processors:
+
+    ```bash
+    curl -fLO https://github.com/0xSuryax/unclank/releases/latest/download/unclank-linux-x64.tar.gz
+    tar xzf unclank-linux-x64.tar.gz
+    sudo mkdir -p /usr/local/bin
+    sudo mv unclank-linux-x64/unclank /usr/local/bin/
+    ```
+
+    For 64-bit ARM, such as a Raspberry Pi with a 64-bit system:
+
+    ```bash
+    curl -fLO https://github.com/0xSuryax/unclank/releases/latest/download/unclank-linux-arm64.tar.gz
+    tar xzf unclank-linux-arm64.tar.gz
+    sudo mkdir -p /usr/local/bin
+    sudo mv unclank-linux-arm64/unclank /usr/local/bin/
+    ```
+  </Tab>
+  <Tab title="Windows">
+    In PowerShell:
+
+    ```powershell
+    $folder = "$env:LOCALAPPDATA\Programs"
+    Invoke-WebRequest https://github.com/0xSuryax/unclank/releases/latest/download/unclank-windows-x64.zip -OutFile unclank.zip
+    Expand-Archive unclank.zip $folder -Force
+    $path = [Environment]::GetEnvironmentVariable("Path", "User")
+    [Environment]::SetEnvironmentVariable("Path", "$path;$folder\unclank-windows-x64", "User")
+    ```
+
+    Then open a new terminal. The program is not signed, so Windows may ask before running it.
+  </Tab>
+</Tabs>
+
+Check that it works:
+
+```bash
+unclank version
+```
+
+All files, older versions and `SHA256SUMS` are on the
+[releases page](https://github.com/0xSuryax/unclank/releases). To check a download, compare its line in
+`SHA256SUMS` with the output of `shasum -a 256` (macOS), `sha256sum` (Linux) or `Get-FileHash` (Windows).
+
+## Compile it yourself
+
+You need [Rust](https://rustup.rs) 1.89 or newer and a C compiler, which Rust itself usually needs too.
 
 <Tabs>
   <Tab title="macOS">
@@ -32,25 +103,17 @@ unclank is installed from source. You need:
 Then install unclank. Compiling takes a minute or two.
 
 ```bash
-cargo install --git https://github.com/0xSuryax/unclank
+cargo install --locked --git https://github.com/0xSuryax/unclank
 ```
 
-Check that it works:
-
-```bash
-unclank version
-```
-
-If the command is not found, add `~/.cargo/bin` to your `PATH`, or open a new terminal.
+If the command is not found afterwards, add `~/.cargo/bin` to your `PATH`, or open a new terminal.
 
 ## Update
 
-Run the install command again. It rebuilds only if there is something newer.
+Repeat the steps you installed it with. On Windows, skip the two lines about `$path`.
 
 ## Remove
 
-```bash
-cargo uninstall unclank
-```
+Delete the file. If you compiled it, run `cargo uninstall unclank`.
 
 Your sites are ordinary folders and are not touched.

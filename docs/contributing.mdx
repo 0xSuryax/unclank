@@ -25,6 +25,19 @@ build small sites with the real program and look at the result.
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org), such as
 `feat: add a gallery block` or `fix: keep spaces in captions`.
 
+## Publish a release
+
+Change `version` in `Cargo.toml`, build once so that `Cargo.lock` follows, and commit. Then push a
+matching tag:
+
+```bash
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+GitHub runs the checks, builds the programs for macOS, Linux and Windows, and publishes them on the
+releases page.
+
 ## Where things are
 
 | Path | What it is |
@@ -43,6 +56,7 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 | `src/files.rs` | List of built-in files |
 | `defaults/` | Built-in settings, HTML and CSS |
 | `starter/` | What `unclank init` writes |
+| `examples/notices.rs` | Collects the licences for the releases |
 | `docs/` | This documentation |
 
 A new file in `defaults/` or `starter/` must be added to the list in `src/files.rs`.

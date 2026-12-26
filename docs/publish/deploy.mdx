@@ -49,16 +49,8 @@ jobs:
       url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/bin/unclank
-            ~/.cargo/.crates.toml
-            ~/.cargo/.crates2.json
-          key: unclank-${{ runner.os }}
-      - run: rustup update stable
-      - run: command -v unclank || cargo install --locked --git https://github.com/0xSuryax/unclank
-      - run: unclank build
+      - run: curl -fsSL https://github.com/0xSuryax/unclank/releases/latest/download/unclank-linux-x64.tar.gz | tar xz
+      - run: unclank-linux-x64/unclank build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
@@ -68,13 +60,13 @@ jobs:
 
 A project site lives in a subfolder, so set `url: https://you.github.io/project/`. All links work there.
 
-The workflow keeps the version of unclank it first installed. To update, change the cache key, for
-example to `unclank-2-${{ runner.os }}`.
+The workflow uses the newest release. To stay on one version, replace `latest/download` with
+`download/v0.1.0`.
 
 ## Other hosts
 
-Any static host works. If it builds the site for you, it needs Rust and a C compiler. If it does not
-have them, build on your computer or in GitHub Actions and upload `public/`.
+Any static host works. If it builds the site for you on Linux, use the two `run` lines above as
+the build command. Otherwise build on your computer and upload `public/`.
 
 ## Good settings for a server
 
