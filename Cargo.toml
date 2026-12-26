@@ -6,7 +6,6 @@ rust-version = "1.89"
 description = "Turns a folder of Markdown into a fast, plain HTML website"
 license = "MIT"
 repository = "https://github.com/0xSuryax/unclank"
-homepage = "https://unclank.mintlify.site"
 documentation = "https://unclank.mintlify.site"
 readme = "README.md"
 keywords = ["static-site", "markdown", "blog", "generator", "html"]
