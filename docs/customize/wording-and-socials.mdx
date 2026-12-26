@@ -1,0 +1,54 @@
+---
+title: "Wording and social links"
+description: "Translate the site, and add social networks."
+---
+
+## Wording
+
+Every word unclank adds to a page is in `config/text.cfg`. Set the ones you want to change:
+
+```text config/text.cfg
+contents: On this page
+empty: Coming soon.
+```
+
+Where a value contains `{name}`, keep it: the tag or person's name goes there.
+
+## Another language
+
+Set the language in `site.cfg`, then translate `config/text.cfg`:
+
+```text site.cfg
+lang: de
+```
+
+```text config/text.cfg
+by: von
+in: in
+and: und
+updated: aktualisiert
+contents: Inhalt
+tagged: Thema {name}
+```
+
+A site has one language. Dates are always written as `2026-05-02`.
+
+## Social networks
+
+Each line in `config/socials.cfg` is a setting that people's pages can use:
+
+```text config/socials.cfg
+mastodon: Mastodon https://mastodon.social/@{handle}
+codeberg: Codeberg https://codeberg.org/{handle}
+```
+
+```markdown content/people/ann.md
+---
+title: Ann Example
+mastodon: ann
+---
+```
+
+To turn off a built-in network, leave it empty: `linkedin:`.
+
+For a single link, no setting is needed. Use `links: Blog https://ann.example` on the person's page.

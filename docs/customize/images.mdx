@@ -1,0 +1,51 @@
+---
+title: "Image sizes"
+description: "Control the sizes and quality of converted images."
+---
+
+Each place an image can appear is a slot in `config/media.cfg`. The built-in ones are:
+
+| Slot | Where |
+| - | - |
+| `text` | Images in a page |
+| `card` | `{{cards folder}}` |
+| `avatar` | A person's picture |
+| `byline` | The small picture below a post |
+
+## Change a slot
+
+```text config/media.cfg
+slot.card.widths: 400, 800
+slot.card.ratio: 4/3
+```
+
+| Option | Meaning |
+| - | - |
+| `widths` | Sizes to make, in pixels. Go up to twice the size shown, for sharp screens |
+| `ratio` | Crop to this shape. Leave out to keep the image's own |
+| `sizes` | How wide the image is shown, as in HTML's `sizes` attribute |
+| `eager` | How many on a page load at once. The rest wait until they are near the screen |
+| `animate` | `no` shows only the first frame of a GIF |
+
+If you change how large images appear in your CSS, change `widths` and `sizes` to match. Otherwise
+readers download the wrong size.
+
+## Add a slot
+
+```text config/media.cfg
+slot.banner.widths: 800, 1600
+slot.banner.ratio: 3/1
+slot.banner.sizes: 100vw
+slot.banner.eager: 1
+```
+
+In a layout, `{{{image.banner}}}` is now the page's `image`, cropped and sized for that place.
+
+## Quality
+
+```text config/media.cfg
+quality: 85
+```
+
+This is WebP quality from 1 to 100. The default is 80. Changing it converts every image again at the
+next build.

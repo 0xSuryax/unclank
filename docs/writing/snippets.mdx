@@ -1,0 +1,64 @@
+---
+title: "Code snippets"
+description: "Highlighted code, with titles, marked lines and code from files."
+---
+
+Name the language after the opening fence:
+
+````markdown
+```c
+int main(void) { return 0; }
+```
+````
+
+Highlighting happens while building, so readers download no script for it. An unknown language stops
+the build. Use `text`, or no language, for plain text.
+
+## Options
+
+Write options after the language:
+
+````markdown
+```c title="hook.c" mark=2-3
+int hook(void) {
+    if (!ready)
+        return -1;
+    return install();
+}
+```
+````
+
+| Option | What it does |
+| - | - |
+| `title="hook.c"` | Shows a title above the code |
+| `mark=3,5-7` | Marks lines, counted from the first one shown |
+| `file=hook.c` | Reads the code from a file, relative to the page |
+| `lines=10-20` | Keeps only these lines |
+
+## Code from a file
+
+Showing part of a real file keeps a post from drifting away from its code:
+
+````markdown
+```c file=hook.c lines=10-24 mark=3
+```
+````
+
+The file must be inside `content/`. It is published too, so you can link to it. Without a `title`,
+the file name is shown.
+
+## Diffs
+
+The `diff` language colours added and removed lines:
+
+````markdown
+```diff
+- if (sum(buf) == expected)
++ if (constant_time_eq(sum(buf), expected))
+```
+````
+
+## Language names
+
+A language can be given by its name or a file ending, such as `rust` or `rs`. To add a name of your
+own, see [`config/code.cfg`](/reference/config-files#code-cfg).

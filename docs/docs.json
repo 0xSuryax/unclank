@@ -1,0 +1,38 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "version": 2,
+  "name": "unclank",
+  "description": "Turns a folder of Markdown into a fast, plain HTML website.",
+  "colors": { "primary": "#9a7bff", "light": "#9a7bff", "dark": "#9a7bff" },
+  "appearance": { "default": "dark", "strict": true },
+  "background": { "color": { "dark": "#121212" } },
+  "fonts": {
+    "heading": { "family": "Courier Prime", "weight": 400 },
+    "body": { "family": "Courier Prime" }
+  },
+  "styling": { "codeblocks": { "theme": "material-theme-darker" } },
+  "favicon": "/favicon.svg",
+  "icons": { "library": "lucide" },
+  "navigation": {
+    "groups": [
+      { "group": "Get started", "pages": ["index", "installation", "quickstart", "site-folder"] },
+      {
+        "group": "Writing",
+        "pages": ["writing/pages", "writing/media", "writing/snippets", "writing/blocks", "writing/organising", "writing/authors", "writing/drafts"]
+      },
+      {
+        "group": "Customize",
+        "pages": ["customize/overview", "customize/theme", "customize/wording-and-socials", "customize/layouts", "customize/images"]
+      },
+      { "group": "Publish", "pages": ["publish/deploy", "publish/standards"] },
+      {
+        "group": "Reference",
+        "pages": ["reference/commands", "reference/site-cfg", "reference/page-settings", "reference/config-files", "reference/templates", "reference/errors"]
+      },
+      { "group": "Project", "pages": ["contributing"] }
+    ]
+  },
+  "navbar": { "links": [{ "type": "github", "href": "https://github.com/0xSuryax/unclank" }] },
+  "footer": { "socials": { "github": "https://github.com/0xSuryax/unclank" } }
+}

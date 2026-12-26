@@ -1,0 +1,59 @@
+---
+title: "Images, video and audio"
+description: "One syntax for every kind of media, with images converted for you."
+---
+
+Images, videos, sound and embedded players all use Markdown's image syntax:
+
+```markdown
+![A tomato plant on a balcony](plant.jpg "Week six")
+![The plant growing](growth.mp4)
+![An interview](talk.mp3)
+![How to prune](https://www.youtube.com/watch?v=VIDEO_ID)
+```
+
+The text in square brackets describes it for people who cannot see it. The text in quotes is an
+optional caption, and may contain Markdown.
+
+## Images
+
+Put the full-size PNG, JPEG, WebP or GIF next to the page. When the site is built, unclank:
+
+- converts it to WebP in several sizes, so each screen downloads only what it needs
+- turns photos upright and converts their colours to sRGB
+- removes metadata, such as where a photo was taken
+- sets width and height, so the page does not jump while loading
+- loads images further down the page only when they are needed
+
+An image wider than 1472 pixels, the largest size made for a page, links to a full-size version. PNG screenshots stay pixel-exact unless
+that would make them much larger.
+
+SVG files, animated WebP and animated PNG are published as they are.
+
+<Warning>
+  An image written as an HTML `<img>` tag, or linked to directly, is not converted. The original is
+  published, including its metadata.
+</Warning>
+
+## Video and audio
+
+Files ending in `mp4`, `webm`, `mov`, `m4v` or `ogv` get a video player. `mp3`, `ogg`, `wav`, `flac`,
+`m4a` and `opus` get an audio player. unclank does not convert them, so export videos at the size you
+want.
+
+## Animations
+
+Use a short MP4 instead of a GIF. Add `#loop` to play it silently on repeat:
+
+```markdown
+![The menu opening](menu.mp4#loop)
+```
+
+GIFs work too and become animated WebP. unclank warns about ones over 100 KB.
+
+## YouTube and Vimeo
+
+The address of a video becomes a player. YouTube uses its `youtube-nocookie.com` address. A player
+still loads code from another company for every reader, so prefer a file for short clips.
+
+To support another site, add a line to [`config/media.cfg`](/reference/config-files#media-cfg).

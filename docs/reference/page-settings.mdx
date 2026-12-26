@@ -1,0 +1,48 @@
+---
+title: "Page settings"
+description: "Every setting that can go at the top of a page."
+---
+
+| Setting | What it does |
+| - | - |
+| `title` | Required. The page's heading and its name in lists |
+| `date` | `YYYY-MM-DD`. Makes the page a post |
+| `updated` | `YYYY-MM-DD`. Shown next to the date, and used in the sitemap |
+| `description` | For lists, search results and link previews. Without it, search results use the first paragraph |
+| `tags` | [Tags](/writing/organising#tags), separated by commas |
+| `author` | One or more [authors](/writing/authors), by file name |
+| `image` | Picture for cards and link previews |
+| `series` | Name of the [series](/writing/organising#series) this belongs to |
+| `part` | Place in the series, as a number |
+| `order` | Place in lists, before all pages without one |
+| `draft` | `true` keeps the page out of the public site |
+| `toc` | `true` or `false` to force or remove the contents list |
+| `layout` | [Page design](/customize/layouts#add-a-page-design) from `layout/pages/` |
+| `links` | Extra links, as in `Blog https://a.example, Mail mailto:a@a.example` |
+
+These are meant for people's pages:
+
+| Setting | What it does |
+| - | - |
+| `role` | Job title or similar |
+| `avatar` | Picture |
+| `twitter`, `linkedin`, `github` | A handle or a full address. [Add more](/customize/wording-and-socials#social-networks) |
+
+You can add settings of your own with `fields` in `site.cfg`.
+
+## Files
+
+`image` and `avatar` are relative to the page. An address starting with `/` begins at `content/`.
+
+## Which design is used
+
+The first that applies:
+
+1. the page's own `layout`
+2. `home`, for `content/index.md`
+3. `layout.FOLDER` in `site.cfg`, except for the folder's own `index.md`
+4. `author`, for pages in the author folder
+5. `article`, for pages with a date
+6. `page`, for everything else
+
+Pages made for tags use `tag`.

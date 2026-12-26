@@ -1,0 +1,73 @@
+---
+title: "Commands"
+description: "Everything the unclank program does."
+---
+
+Except for `init`, commands work in any folder inside a site.
+
+## unclank init
+
+```bash
+unclank init my-site
+```
+
+Starts a site in a new or empty folder.
+
+## unclank new
+
+```bash
+unclank new posts "My title"
+unclank new posts "My title" ann
+```
+
+Starts a draft in `content/posts/my-title/index.md`, dated today. The folder must exist. The last word
+is an [author](/writing/authors), and is optional. The draft is made from `layout/new.md`.
+
+## unclank serve
+
+```bash
+unclank serve
+unclank serve 9000
+```
+
+Shows the site with drafts at `http://localhost:8000`, and reloads the page when you save. Only your
+own computer can reach it. Set another default with `port` in `site.cfg`.
+
+## unclank build
+
+```bash
+unclank build
+```
+
+Writes the public site to `public/`. The new site replaces the old one only when it is complete, so a
+failed build changes nothing. The exit code is 1 if the build failed.
+
+<Warning>
+  Everything in `public/` is replaced. Do not keep your own files there.
+</Warning>
+
+## unclank copy
+
+```bash
+unclank copy
+unclank copy layout/style.css
+```
+
+Alone, lists the built-in files. With a name, copies that file into your site so you can change it. It
+never overwrites a file you have. `unclank copy site.cfg` prints the file instead of copying it.
+
+## unclank clean
+
+```bash
+unclank clean
+```
+
+Deletes `public/`, `.preview/` and `.cache/`. The next build converts all images again.
+
+## unclank version
+
+Prints the version.
+
+## unclank help
+
+Prints a summary of the commands.

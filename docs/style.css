@@ -1,0 +1,52 @@
+/* Purple for links, yellow for where you are and what you point at. */
+:root {
+  --yellow: #cddc39;
+}
+
+::selection {
+  background: #9a7bff;
+  color: #121212;
+}
+
+[data-component-item="link"] {
+  color: #9a7bff;
+}
+
+/* The whole link fills on hover. */
+[data-component-item="link"]:hover,
+[data-component-item="link"]:hover *,
+[data-layout-item="table-of-contents"] a:hover,
+[data-layout-item="table-of-contents"] a:hover * {
+  background: var(--yellow);
+  color: #121212 !important;
+}
+
+[data-layout-item="sidebar"] a:hover,
+[data-layout-item="sidebar"] a:hover * {
+  background: var(--yellow);
+  color: #121212;
+}
+
+[data-layout-item="sidebar"] a[aria-current="page"]:not(:hover),
+[data-layout-item="sidebar"] a[aria-current="page"]:not(:hover) * {
+  color: var(--yellow);
+}
+
+/* Notes in purple, warnings in yellow. */
+[data-slot="alert"] {
+  --mark: #9a7bff;
+  --alert-ink: #ffffff;
+  --alert-icon: var(--mark);
+  --folium-code: #ffffff;
+  background: #21212133;
+  border: 1px solid var(--mark);
+}
+
+[data-slot="alert"][data-variant="warning"] {
+  --mark: var(--yellow);
+}
+
+[data-slot="alert"] [data-slot="alert-title"],
+[data-slot="alert"] [data-slot="alert-icon"] {
+  color: var(--mark);
+}

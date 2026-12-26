@@ -1,0 +1,56 @@
+---
+title: "Lists and other blocks"
+description: "Show posts, projects, people, tags and series on any page."
+---
+
+A block lists other pages. Write it alone on a line:
+
+```markdown content/index.md
+---
+title: Home
+---
+
+Hello, I write about gardening.
+
+## Latest posts
+
+{{list posts 5}}
+
+## Projects
+
+{{cards projects}}
+```
+
+The first word is the block, then the folder to list, then an optional limit.
+
+| Block | Shows |
+| - | - |
+| `{{list posts}}` | Entries along a dated line, with description, authors and tags |
+| `{{cards projects}}` | A grid, using each page's `image` |
+| `{{index docs}}` | A plain list of links with descriptions |
+| `{{people team}}` | People, with picture, role and links |
+| `{{series}}` | Every series and its parts |
+| `{{tags}}` | Every tag, with the number of pages |
+
+`series` and `tags` need no folder.
+
+## What is listed
+
+A folder's block shows every page in it, including those in subfolders, but not the folder's own
+`index.md`. Drafts appear only in the preview.
+
+## Order
+
+Pages with an `order` come first, lowest number first. Then newest first, then by title.
+
+```markdown
+---
+title: Getting started
+order: 1
+---
+```
+
+## Your own blocks
+
+A block is one HTML file, so you can change the built-in ones or add more. See
+[Layouts](/customize/layouts#add-a-block).

@@ -1,0 +1,72 @@
+---
+title: "Quickstart"
+description: "Make a site, write a post and build it."
+---
+
+This takes about five minutes. [Install unclank](/installation) first.
+
+<Steps>
+  <Step title="Start a site">
+    ```bash
+    unclank init my-site
+    cd my-site
+    ```
+  </Step>
+  <Step title="See it">
+    ```bash
+    unclank serve
+    ```
+
+    Open [localhost:8000](http://localhost:8000). The page reloads whenever you save a file, and drafts
+    are shown. Leave this running and use a second terminal for the next steps.
+  </Step>
+  <Step title="Give it a name">
+    Open `site.cfg` and set the title and description. Set `url` to the address the site will have.
+
+    ```text site.cfg
+    title: Ann's notebook
+    url: https://ann.example/
+    description: Notes on compilers and gardening.
+    feeds: posts
+    ```
+  </Step>
+  <Step title="Write a post">
+    ```bash
+    unclank new posts "Growing tomatoes"
+    ```
+
+    This makes `content/posts/growing-tomatoes/index.md`. Write below the second `---`:
+
+    ```markdown content/posts/growing-tomatoes/index.md
+    ---
+    title: Growing tomatoes
+    date: 2026-05-02
+    description: What worked on a small balcony.
+    tags: garden
+    draft: true
+    ---
+
+    Start the seeds indoors, about six weeks before the last frost.
+    ```
+  </Step>
+  <Step title="Publish it">
+    Delete the `draft: true` line, then build:
+
+    ```bash
+    unclank build
+    ```
+
+    The finished site is in `public/`. Upload it to any web host. See [Deploy](/publish/deploy).
+  </Step>
+</Steps>
+
+## Next
+
+<Columns cols={2}>
+  <Card title="Your site's folder" icon="folder" href="/site-folder">
+    What each file is for.
+  </Card>
+  <Card title="Colours and fonts" icon="palette" href="/customize/theme">
+    Change the look with one short file.
+  </Card>
+</Columns>

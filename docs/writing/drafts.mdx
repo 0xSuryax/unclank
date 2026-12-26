@@ -1,0 +1,30 @@
+---
+title: "Drafts and private files"
+description: "What is published, and what stays on your computer."
+---
+
+A page with `draft: true` appears in `unclank serve` and is left out by `unclank build`. Delete the
+line to publish it. `unclank new` always starts a draft.
+
+## Files beside a draft
+
+- **A draft in its own folder** (`posts/soup/index.md`) keeps the whole folder private, including
+  images and downloads.
+- **A draft in a single file** (`posts/soup.md`) hides only itself. Files next to it are still
+  published.
+
+<Warning>
+  Use a folder for any draft with files you are not ready to share.
+</Warning>
+
+## Never published
+
+- files and folders whose name starts with `.` or `_`
+- symbolic links
+
+Everything else in `content/` is public after a build, whether or not a page links to it.
+
+## If your site is in a public repository
+
+Anyone can read drafts there, along with the original photos and their metadata. Keep the repository
+private if that matters, and publish only `public/`.

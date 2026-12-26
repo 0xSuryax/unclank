@@ -1,0 +1,55 @@
+---
+title: "Standards"
+description: "The speed and accessibility checks every build makes."
+---
+
+Every build checks every page for things [Lighthouse](https://developer.chrome.com/docs/lighthouse)
+marks down and a static page can get wrong. If a page fails, the build stops, names it, and leaves the
+last good site in place. In `unclank serve` the same problems are warnings.
+
+| Check | How to fix it |
+| - | - |
+| Page weight | Use smaller or fewer images and fonts near the top |
+| Scripts that block the page | Add `defer` |
+| Stylesheets from other sites | Copy them into `layout/` |
+| Images without `width` and `height` | Use Markdown images, or add both |
+| Images without alternative text | Add `alt`. Use `alt=""` for decoration |
+| Embedded pages without a title | Add `title` to the `<iframe>` |
+| Skipped heading levels | Use `###` after `##`, not `####` |
+| Links that say "here" or "read more" | Say where the link goes |
+| Hard to read colours | Change them in [`config/theme.cfg`](/customize/theme) |
+| Fonts that hide text while loading | Add `font-display: swap` |
+| Zoom turned off | Remove `user-scalable=no` or `maximum-scale=1` |
+| No language, title or description | Fill in `lang`, `title` and `description` |
+
+## Page weight
+
+A page may load 500 KB before the reader scrolls: its HTML, stylesheets, fonts and first images.
+Files count at their full size, before compression.
+
+```text site.cfg
+page_budget: 300
+```
+
+## Loosen the rules
+
+```text site.cfg
+standards: warn
+```
+
+| Value | What happens |
+| - | - |
+| `enforce` | A problem stops the build. The default |
+| `warn` | Problems are printed and the site is built |
+| `off` | Nothing is checked |
+
+Broken links and misspelled settings always stop the build.
+
+## This is not Lighthouse
+
+These checks read the files. Lighthouse opens the page in a real browser and measures it, so run it
+too before you publish:
+
+```bash
+npx lighthouse https://your-site.example --view
+```

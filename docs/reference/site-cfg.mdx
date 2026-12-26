@@ -1,0 +1,27 @@
+---
+title: "site.cfg"
+description: "Every setting for the whole site."
+---
+
+`site.cfg` is at the top of the site's folder. Each line is `key: value`. Lines starting with `#` are
+comments. An unknown setting stops the build.
+
+| Setting | Default | What it does |
+| - | - | - |
+| `title` | Required | Name of the site, in the header, page titles and feed |
+| `url` | Required | Full address, such as `https://example.org/`. A subfolder is fine |
+| `description` | None | Shown on the home page, and in search results for pages without their own |
+| `lang` | `en` | Language of the text, as a code such as `de` or `pt-BR` |
+| `css` | `style.css` | Stylesheets in `layout/`, in order. Empty for none |
+| `feeds` | None | Folders in `content/` that get an [RSS feed](/writing/organising#feeds) |
+| `author_folder` | None | Folder with one file per [author](/writing/authors) |
+| `tags_folder` | `tags` | Folder for the pages made for tags |
+| `layout.FOLDER` | None | Page design for a folder, as in `layout.recipes: recipe` |
+| `fields` | None | Your own [page settings](/customize/layouts#add-a-page-design) |
+| `toc_min` | `3` | Headings a page needs to get a contents list. `0` turns lists off |
+| `summary_length` | `160` | Longest automatic description, in characters |
+| `port` | `8000` | Port for `unclank serve` |
+| `standards` | `enforce` | [Checks](/publish/standards): `enforce`, `warn` or `off` |
+| `page_budget` | `500` | Most a page may load up front, in KB |
+
+Separate several values with commas: `feeds: posts, notes`.

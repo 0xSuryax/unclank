@@ -1,0 +1,93 @@
+---
+title: "Config files"
+description: "The files in config/, with their built-in values."
+---
+
+A site needs none of these. Create a file with only the lines you want to change, or start from a full
+copy: `unclank copy config/theme.cfg`.
+
+## theme.cfg
+
+Each line becomes a CSS variable: `accent` is `var(--accent)`.
+
+| Name | Default | Used for |
+| - | - | - |
+| `scheme` | `light dark` | Which looks the site has |
+| `bg` | `light-dark(#ffffff, #111111)` | Page background |
+| `text` | `light-dark(#222222, #dddddd)` | Text |
+| `link` | `light-dark(#0645ad, #8ab4f8)` | Links, and keywords in code |
+| `accent` | `light-dark(#8a4b00, #ffb84d)` | Current menu entry, link hover, text in code |
+| `panel` | `light-dark(#f4f4f4, #1c1c1c)` | Behind code, cards and quotes |
+| `line` | `light-dark(#cccccc, #444444)` | Borders |
+| `muted` | `light-dark(#595959, #a8a8a8)` | Dates and captions |
+| `inline-code` | `light-dark(#ececec, #2a2a2a)` | Behind code in a sentence |
+| `marked-line` | `light-dark(#fff3b0, #3a3200)` | Behind marked lines |
+| `font` | `system-ui, sans-serif` | Text |
+| `code-font` | `ui-monospace, Menlo, Consolas, monospace` | Code |
+| `font-size` | `1.0625rem` | Text size |
+| `page` | `64rem` | Widest the page gets |
+| `column` | `46rem` | Width of a column of text, in `rem` or `px` |
+| `avatar` | `160px` | Size of people's pictures |
+| `avatar-phone` | `96px` | The same on phones |
+| `avatar-small` | `72px` | Pictures below a post |
+| `avatar-radius` | `50%` | `50%` for round, `0` for square |
+
+Values cannot contain `;`, `{`, `}` or `<`.
+
+## text.cfg
+
+| Name | Default |
+| - | - |
+| `by` | by |
+| `in` | in |
+| `and` | and |
+| `updated` | updated |
+| `draft` | draft |
+| `empty` | Nothing here yet. |
+| `contents` | Contents |
+| `series` | Series |
+| `work` | Work |
+| `main_menu` | Main |
+| `tagged` | `Tagged {name}` |
+| `tagged_description` | `Pages tagged {name}.` |
+| `author_description` | `Work by {name}.` |
+
+`main_menu` is read out by screen readers. Words you add are available in layouts as `{{t.name}}`.
+
+## socials.cfg
+
+`key: Label https://address/{handle}`, shown in this order. Leave a value empty to turn it off.
+
+```text
+twitter: Twitter https://x.com/{handle}
+linkedin: LinkedIn https://www.linkedin.com/in/{handle}
+github: GitHub https://github.com/{handle}
+```
+
+## media.cfg
+
+| Name | Default | What it does |
+| - | - | - |
+| `video` | `mp4, webm, mov, m4v, ogv` | File endings that get a video player |
+| `audio` | `mp3, ogg, wav, flac, m4a, opus` | File endings that get an audio player |
+| `quality` | `80` | WebP quality, 1 to 100 |
+| `lossless_limit` | `1.5` | Keep PNGs exact unless that is this many times bigger |
+| `gif_warning` | `100` | Warn about GIFs above this many KB |
+| `preview_width` | `1200` | Width of the picture shown when a link is shared |
+| `embed.NAME` | YouTube, Vimeo | Players for other sites |
+| `slot.NAME.*` | See [Image sizes](/customize/images) | Places an image can appear |
+
+An embed is the address people paste, an arrow, and the address of the player:
+
+```text
+embed.peertube: https://peertube.example/w/{id} -> https://peertube.example/videos/embed/{id}
+```
+
+## code.cfg
+
+Other names for snippet languages. The value is a language name or file ending that unclank knows:
+
+```text
+nasm: asm
+console: sh
+```

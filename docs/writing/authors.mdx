@@ -1,0 +1,58 @@
+---
+title: "Authors and teams"
+description: "Credit posts to people, and give each person a page."
+---
+
+A site by one person needs none of this. For several authors, choose a folder in `site.cfg`:
+
+```text site.cfg
+author_folder: people
+```
+
+Then add one file per person. The file name is what posts refer to.
+
+```markdown content/people/ann.md
+---
+title: Ann Example
+role: Gardener
+avatar: ann.jpg
+github: ann
+links: Blog https://ann.example, Mail mailto:ann@ann.example
+---
+
+Ann grows vegetables on a very small balcony.
+```
+
+The picture goes in the same folder. For `github`, `twitter` and `linkedin`, give a handle or a full
+`https://` address. Leave one empty to hide it. You can [add other networks](/customize/wording-and-socials).
+
+## Credit a post
+
+```markdown
+---
+title: Tomato soup
+date: 2026-08-14
+author: ann, bob
+---
+```
+
+The post names both, with their pictures at the end. Each person's page lists what they wrote. An
+author without a file stops the build.
+
+`unclank new` can fill in the author:
+
+```bash
+unclank new posts "Tomato soup" ann
+```
+
+## Show everyone
+
+```markdown content/people/index.md
+---
+title: People
+---
+
+{{people people}}
+```
+
+The second word is the folder. Use `order: 1`, `order: 2` and so on to choose who comes first.

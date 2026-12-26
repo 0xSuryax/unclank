@@ -1,0 +1,70 @@
+---
+title: "Error messages"
+description: "What the common messages mean and how to fix them."
+---
+
+A failed build prints every problem it found, with the file and often the line. `public/` keeps the
+last good version.
+
+## Links and files
+
+| Message | What to do |
+| - | - |
+| `broken link: X is not in the published site` | The file does not exist, is misspelled, or is a draft |
+| `broken link: no heading #X in Y` | The heading was renamed. Its address is its text in lower case, with dashes |
+| `cannot convert image` | The file is damaged, or is not really the type its ending says |
+| `a page is written to the same address` | A `.md` and an `.html` file have the same name. Rename one |
+
+## Page settings
+
+| Message | What to do |
+| - | - |
+| `unknown key "X"` | A typing mistake, or a setting of your own missing from `fields` in `site.cfg` |
+| `"title" is required` | Add a `title`. The file must begin with `---` |
+| `must be a real date, YYYY-MM-DD` | Use a date that exists, such as `2026-05-02` |
+| `unknown author "X"` | Add `X.md` to the author folder |
+| `"author" needs author_folder in site.cfg` | [Set the folder](/writing/authors), or remove `author` |
+
+## Blocks and snippets
+
+| Message | What to do |
+| - | - |
+| `unknown block {{X}}` | Use one of the blocks it lists, or add `layout/blocks/X.html` |
+| `{{X}} needs a folder` | Write the folder, as in `{{list posts}}` |
+| `unknown snippet language "X"` | Use another name for it, or `text` |
+| `snippet file "X" is outside content/` | Move the file into `content/` |
+
+To show a block's name in a page without running it, put it in backticks.
+
+## Settings and layouts
+
+| Message | What to do |
+| - | - |
+| `there is no {{X}} here` | A name in that layout is misspelled, or [not available](/reference/templates) in it |
+| `{{#X}} is never closed` | Add `{{/X}}` |
+| `unknown setting "X"` | Compare with [`site.cfg`](/reference/site-cfg) |
+
+## Standards
+
+Messages about headings, contrast, weight and link text come from the
+[standards checks](/publish/standards).
+
+## Other problems
+
+<AccordionGroup>
+  <Accordion title="There is no site.cfg here">
+    Run the command inside a site's folder, or start one with `unclank init`.
+  </Accordion>
+  <Accordion title="Cannot use port 8000">
+    Another program is using it. Try `unclank serve 8001`.
+  </Accordion>
+  <Accordion title="A page is missing from the public site">
+    Look for `draft: true` in the page, or in the `index.md` of its folder.
+  </Accordion>
+  <Accordion title="The first build is slow">
+    Images are being converted. The results are kept in `.cache/`, so later builds are fast.
+  </Accordion>
+</AccordionGroup>
+
+Something else? [Open an issue](https://github.com/0xSuryax/unclank/issues) with the message and what
+you ran.

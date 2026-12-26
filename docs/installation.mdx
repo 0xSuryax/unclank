@@ -1,0 +1,56 @@
+---
+title: "Installation"
+description: "Install unclank with Rust's package manager."
+---
+
+unclank is installed from source. You need:
+
+- [Rust](https://rustup.rs) 1.89 or newer
+- a C compiler, which Rust itself usually needs too
+
+<Tabs>
+  <Tab title="macOS">
+    ```bash
+    xcode-select --install
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+    ```
+  </Tab>
+  <Tab title="Linux">
+    On Debian or Ubuntu:
+
+    ```bash
+    sudo apt install build-essential
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+    ```
+  </Tab>
+  <Tab title="Windows">
+    Download the installer from [rustup.rs](https://rustup.rs). It offers to install the Visual Studio
+    C++ build tools, which include the compiler.
+  </Tab>
+</Tabs>
+
+Then install unclank. Compiling takes a minute or two.
+
+```bash
+cargo install --git https://github.com/0xSuryax/unclank
+```
+
+Check that it works:
+
+```bash
+unclank version
+```
+
+If the command is not found, add `~/.cargo/bin` to your `PATH`, or open a new terminal.
+
+## Update
+
+Run the install command again. It rebuilds only if there is something newer.
+
+## Remove
+
+```bash
+cargo uninstall unclank
+```
+
+Your sites are ordinary folders and are not touched.

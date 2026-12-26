@@ -1,0 +1,95 @@
+---
+title: "Template values"
+description: "Every name you can use in layout files."
+---
+
+For the template language itself, see [Layouts](/customize/layouts#the-template-language).
+
+## Everywhere
+
+| Name | Value |
+| - | - |
+| `site.NAME` | A setting from `site.cfg`, such as `{{site.title}}` |
+| `t.NAME` | A word from `config/text.cfg`, such as `{{t.contents}}` |
+
+These two are not available in `media/` and `new.md`.
+
+## In a loop
+
+| Name | Value |
+| - | - |
+| `first`, `last` | Whether this is the first or last item |
+| `.` | The item itself, for simple lists |
+| `items.length` | Number of items. Works for any list |
+
+## A page
+
+In `pages/`, and for each item in a list:
+
+| Name | Value |
+| - | - |
+| `title`, `date`, `description` and so on | Any [page setting](/reference/page-settings), or one of your own |
+| `href` | Address for links |
+| `address` | Full address, starting with `https://` |
+| `slug` | File name without `.md` |
+| `authors` | List of pages |
+| `tags` | List with `name` and `href` |
+| `links` | List with `name` and `url`, including social networks |
+| `image.SLOT`, `avatar.SLOT` | The picture as HTML, as in `{{{image.card}}}` |
+| `has_byline` | Whether there are authors, tags or an update to show |
+
+Links are made relative when the page is written, so you can use `href` anywhere.
+
+## In pages/
+
+| Name | Value |
+| - | - |
+| `body` | The page's text as HTML |
+| `summary` | The description, or the start of the text |
+| `toc` | Headings, each with `id`, `text` and `children` |
+| `items` | Pages to list, for `tag` and `author` |
+| `series_parts` | Parts with `title`, `href` and `current` |
+| `level` | Heading level for listed pages |
+
+## In blocks/
+
+| Name | Value |
+| - | - |
+| `items` | Pages in the folder |
+| `tags` | Every tag, with `name`, `href` and `items` |
+| `series` | Every series, with `name` and `items` |
+| `level` | Heading level that fits the place of the block |
+
+## In template.html
+
+Everything from the page, and:
+
+| Name | Value |
+| - | - |
+| `content` | The page as HTML |
+| `home` | Whether this is the home page |
+| `nav`, `footer` | Menu and footer as HTML |
+| `css` | The stylesheets as one text |
+| `page_css` | Address of the page's own stylesheet |
+| `favicon` | Address of the icon |
+| `feeds` | Addresses of the feeds |
+| `preview` | Address of the picture for link previews |
+
+## In media/
+
+| File | Values |
+| - | - |
+| `video`, `loop`, `audio`, `embed` | `src`, `alt` |
+| `figure` | `media`, `caption` |
+| `snippet` | `code`, `title` |
+
+## In feeds/
+
+| File | Values |
+| - | - |
+| `feed.xml` | `site_address`, `feed_address`, `items`. Items also have `date_rfc822` and `feed_body` |
+| `sitemap.xml` | `items`, with `address` and `modified` |
+
+## In new.md
+
+`title`, `date` and `author`.

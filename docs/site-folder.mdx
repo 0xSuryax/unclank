@@ -1,0 +1,78 @@
+---
+title: "Your site's folder"
+description: "What each file and folder in a site is for."
+---
+
+`unclank init` makes this:
+
+<Tree>
+  <Tree.Folder name="my-site" defaultOpen>
+    <Tree.File name="site.cfg" />
+    <Tree.Folder name="content" defaultOpen>
+      <Tree.File name="index.md" />
+      <Tree.File name="404.md" />
+      <Tree.Folder name="posts" defaultOpen>
+        <Tree.File name="index.md" />
+        <Tree.Folder name="hello" defaultOpen>
+          <Tree.File name="index.md" />
+        </Tree.Folder>
+      </Tree.Folder>
+    </Tree.Folder>
+    <Tree.Folder name="layout" defaultOpen>
+      <Tree.File name="nav.md" />
+      <Tree.File name="footer.md" />
+    </Tree.Folder>
+  </Tree.Folder>
+</Tree>
+
+| Path | What it is |
+| - | - |
+| `site.cfg` | Title, address and other [settings](/reference/site-cfg) |
+| `content/` | Your pages and the files that go with them |
+| `layout/` | The menu, the footer, and any [HTML or CSS](/customize/layouts) you replace |
+| `config/` | Colours, wording and other [settings files](/reference/config-files). Not there until you change one |
+| `public/` | The finished site, made by `unclank build` |
+| `.preview/` | The same with drafts, made by `unclank serve` |
+| `.cache/` | Converted images and highlighted code. Safe to delete |
+
+## Addresses
+
+Every `.md` file in `content/` becomes a page at the matching address:
+
+| File | Address |
+| - | - |
+| `content/index.md` | `/` |
+| `content/about.md` | `/about.html` |
+| `content/posts/index.md` | `/posts/` |
+| `content/posts/hello/index.md` | `/posts/hello/` |
+
+Every other file is copied as it is, so downloads can sit next to the page that links to them. Images
+are [converted](/writing/media) on the way.
+
+## Special files
+
+- `content/favicon.svg`, or `.png` or `.ico`, becomes the site's icon.
+- `content/404.md` becomes `404.html`. Many hosts show it for missing pages.
+
+## A new section
+
+Make a folder and give it an `index.md` that lists what is inside:
+
+```markdown content/recipes/index.md
+---
+title: Recipes
+---
+
+{{list recipes}}
+```
+
+Then add it to the menu:
+
+```markdown layout/nav.md
+[Home](/index.md) [Posts](/posts/index.md) [Recipes](/recipes/index.md)
+```
+
+## Version control
+
+Keep the whole folder in Git. `unclank init` writes a `.gitignore` that leaves out the folders unclank
+makes itself.

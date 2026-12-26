@@ -1,0 +1,55 @@
+---
+title: "How customizing works"
+description: "Every built-in file can be replaced, one at a time."
+---
+
+unclank has its default settings, HTML and CSS built in. A file with the same name in your site takes
+its place.
+
+```bash
+unclank copy
+```
+
+This lists the built-in files. To change one, copy it into your site and edit it:
+
+```bash
+unclank copy layout/style.css
+```
+
+Delete your copy to go back to the built-in version.
+
+## Settings files merge, layouts replace
+
+| Files | How yours is used |
+| - | - |
+| `site.cfg` and `config/*.cfg` | Line by line. Keep only the lines you change |
+| `layout/*` | As a whole. Your file is used instead of the built-in one |
+
+So for one colour, a single line is enough:
+
+```text config/theme.cfg
+accent: light-dark(#006644, #66ddaa)
+```
+
+`unclank copy site.cfg` prints every site setting with an explanation, without changing your file.
+
+## Where to look
+
+| To change | Go to |
+| - | - |
+| Colours, fonts, widths | [Colours and fonts](/customize/theme) |
+| Words, languages, social networks | [Wording and social links](/customize/wording-and-socials) |
+| The menu and footer | `layout/nav.md` and `layout/footer.md` |
+| HTML, lists, page designs | [Layouts](/customize/layouts) |
+| Image sizes and quality | [Image sizes](/customize/images) |
+
+## One page only
+
+Files next to a page, with the same name, apply to that page alone:
+
+| Next to `about.md` | What it does |
+| - | - |
+| `about.css` | Is added after the main stylesheet |
+| `about.nav` | Replaces the menu |
+| `about.footer` | Replaces the footer |
+| `about.template` | Replaces the frame around the page |

@@ -1,0 +1,46 @@
+---
+title: "Tags, series and feeds"
+description: "Group related pages and let people subscribe."
+---
+
+## Tags
+
+```markdown
+---
+title: Tomato soup
+tags: garden, food
+---
+```
+
+Each tag gets its own page, such as `/tags/garden.html`, listing everything with that tag. Change the
+folder with `tags_folder` in `site.cfg`. `{{tags}}` lists all tags.
+
+To write a tag's page yourself, make the file, for example `content/tags/garden.md`.
+
+## Series
+
+Give the parts of a longer piece the same `series`, and number them:
+
+```markdown
+---
+title: "Balcony garden: soil"
+date: 2026-04-02
+series: Balcony garden
+part: 2
+---
+```
+
+Each part then shows links to the others. `{{series}}` lists every series.
+
+## Feeds
+
+Name the folders that should have an RSS feed in `site.cfg`:
+
+```text site.cfg
+feeds: posts, notes
+```
+
+The feed for `posts` is at `/posts/feed.xml`, with the full text of every page that has a date. Every
+page of the site points to it, so feed readers can find it.
+
+A `sitemap.xml` for search engines is always made.

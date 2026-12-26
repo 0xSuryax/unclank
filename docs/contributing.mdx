@@ -1,0 +1,55 @@
+---
+title: "Contributing"
+description: "Build, test and change unclank itself."
+---
+
+```bash
+git clone https://github.com/0xSuryax/unclank
+cd unclank
+cargo build --profile fast
+```
+
+The `fast` profile compiles quickly. `cargo build --release` makes the smallest, fastest program.
+
+## Before a pull request
+
+```bash
+cargo fmt
+cargo clippy --profile fast --all-targets -- -D warnings
+cargo test --profile fast
+```
+
+The same checks run on GitHub, with the tests on Linux, macOS and Windows. The tests in `tests/`
+build small sites with the real program and look at the result.
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org), such as
+`feat: add a gallery block` or `fix: keep spaces in captions`.
+
+## Where things are
+
+| Path | What it is |
+| - | - |
+| `src/main.rs` | Commands |
+| `src/build.rs` | Puts a site together |
+| `src/config.rs` | `site.cfg` and `config/` |
+| `src/content.rs` | Pages and their settings |
+| `src/markdown.rs` | Markdown, media and snippets |
+| `src/images.rs` | Image conversion |
+| `src/links.rs` | Links between pages |
+| `src/template.rs` | The template language |
+| `src/standards.rs` | Speed and accessibility checks |
+| `src/serve.rs` | The preview |
+| `src/util.rs` | Small helpers |
+| `src/files.rs` | List of built-in files |
+| `defaults/` | Built-in settings, HTML and CSS |
+| `starter/` | What `unclank init` writes |
+| `docs/` | This documentation |
+
+A new file in `defaults/` or `starter/` must be added to the list in `src/files.rs`.
+
+## What fits
+
+Wording, looks and services belong in `defaults/`, where a site can replace them, not in `src/`. New
+features should keep pages light and work without JavaScript.
+
+unclank is available under the [MIT license](https://github.com/0xSuryax/unclank/blob/main/LICENSE).

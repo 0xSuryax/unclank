@@ -1,0 +1,75 @@
+---
+title: "Colours and fonts"
+description: "Change the look in config/theme.cfg."
+---
+
+Put the lines you want to change in `config/theme.cfg`:
+
+```text config/theme.cfg
+bg: light-dark(#fffdf7, #14110d)
+link: light-dark(#7a2e00, #ffb380)
+font: Georgia, serif
+column: 40rem
+```
+
+`light-dark(a, b)` uses the first colour for readers with a light screen and the second for a dark
+one. For a single look, set `scheme: dark` or `scheme: light` and give plain colours. All names are in
+the [reference](/reference/config-files#theme-cfg).
+
+<Note>
+  Text has to be readable. unclank checks the contrast of your colours, and stops the build below 4.5
+  to 1. It can only judge colours written as `#rrggbb` or `#rgb`.
+</Note>
+
+## Your own variables
+
+Every line becomes a CSS variable, including ones you invent. `highlight: #ffee88` is
+`var(--highlight)` in any stylesheet.
+
+## Your own fonts
+
+<Steps>
+  <Step title="Add the files">
+    Put `.woff2` files in `layout/fonts/`.
+  </Step>
+  <Step title="Describe them">
+    ```css layout/fonts.css
+    @font-face {
+      font-family: "My Font";
+      src: url(fonts/my-font.woff2) format("woff2");
+      font-display: swap;
+    }
+    ```
+
+    Addresses in a stylesheet start from `layout/`. Without `font-display`, the build stops, because
+    text would stay invisible until the font arrives.
+  </Step>
+  <Step title="Use them">
+    ```text site.cfg
+    css: fonts.css, style.css
+    ```
+
+    ```text config/theme.cfg
+    font: "My Font", sans-serif
+    ```
+  </Step>
+</Steps>
+
+## More than colours
+
+For other changes, add a second stylesheet:
+
+```text site.cfg
+css: style.css, extra.css
+```
+
+Then write `layout/extra.css`. This way you still get improvements to the built-in stylesheet when you
+update. To start from the built-in one instead, run `unclank copy layout/style.css`.
+
+Stylesheets are placed inside each page, so there is no extra file to wait for.
+
+## No stylesheet at all
+
+```text site.cfg
+css:
+```

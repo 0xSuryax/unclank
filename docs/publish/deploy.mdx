@@ -1,0 +1,84 @@
+---
+title: "Deploy"
+description: "Put the finished site on any web host."
+---
+
+```bash
+unclank build
+```
+
+`public/` is the whole site: plain files that any web server can send. First check that `url` in
+`site.cfg` is the real address, because the feed, sitemap and link previews use it.
+
+## Upload it yourself
+
+For a server you can reach over SSH:
+
+```bash
+rsync -av --delete public/ you@example.org:/var/www/site/
+```
+
+<Warning>
+  `--delete` removes everything in the target folder that is not part of the site. Check the path
+  before you run it.
+</Warning>
+
+Many hosts also let you upload a folder in the browser.
+
+## GitHub Pages
+
+In the repository's settings, under **Pages**, choose **GitHub Actions** as the source. Then add:
+
+```yaml .github/workflows/deploy.yml
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin/unclank
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+          key: unclank-${{ runner.os }}
+      - run: rustup update stable
+      - run: command -v unclank || cargo install --locked --git https://github.com/0xSuryax/unclank
+      - run: unclank build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: pages
+        uses: actions/deploy-pages@v4
+```
+
+A project site lives in a subfolder, so set `url: https://you.github.io/project/`. All links work there.
+
+The workflow keeps the version of unclank it first installed. To update, change the cache key, for
+example to `unclank-2-${{ runner.os }}`.
+
+## Other hosts
+
+Any static host works. If it builds the site for you, it needs Rust and a C compiler. If it does not
+have them, build on your computer or in GitHub Actions and upload `public/`.
+
+## Good settings for a server
+
+- Turn on gzip or Brotli compression for HTML and XML.
+- Show `404.html` for missing pages.
+- Let browsers keep `.webp` and `.woff2` files for a while. Their names do not change when the picture
+  does, so a day is safer than a year.

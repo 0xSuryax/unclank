@@ -1,0 +1,50 @@
+---
+title: "unclank"
+sidebarTitle: "Introduction"
+description: "Turns a folder of Markdown into a fast, plain HTML website."
+---
+
+unclank is a static site generator for blogs, portfolios, documentation and project pages. You write
+Markdown files, run one command, and upload the folder it makes.
+
+```bash
+unclank init my-site
+cd my-site
+unclank serve
+```
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="play" href="/quickstart">
+    Make a site and publish it.
+  </Card>
+  <Card title="Write pages" icon="pencil" href="/writing/pages">
+    Settings, links, images, snippets and lists.
+  </Card>
+  <Card title="Make it yours" icon="palette" href="/customize/overview">
+    Replace any colour, word or piece of HTML.
+  </Card>
+  <Card title="Commands" icon="terminal" href="/reference/commands">
+    Everything the program does.
+  </Card>
+</Columns>
+
+## What you get
+
+- **One program.** About 5 MB. Once built, it needs no Node, Python or Pandoc.
+- **No CMS.** A site is a folder of text files, with no database and no admin page.
+- **Plain output.** The built-in design has no JavaScript, and the stylesheet is optional.
+- **Fast builds.** A small site rebuilds in milliseconds. A test site of 1,000 posts took about half a second on an Apple laptop.
+- **Checked pages.** Every build looks for broken links and for speed and accessibility mistakes, and stops if it finds one.
+- **Nothing fixed.** Your site can replace any built-in file, and holds only what it changes.
+
+## Where the idea comes from
+
+unclank follows [motherfuckingwebsite.com](https://motherfuckingwebsite.com/): a page should be light,
+readable and work everywhere. Sites like [karpathy.ai](https://karpathy.ai/) and
+[libreboot.org](https://libreboot.org/) show how far a little styling on top of that goes.
+
+## When to use something else
+
+unclank makes static files. It has no comments, search, logins or shop, and no visual editor. You can
+add third-party scripts through [layouts](/customize/layouts), but if those features are the point of
+your site, another tool will suit you better.

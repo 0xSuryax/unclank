@@ -1,0 +1,84 @@
+---
+title: "Layouts"
+description: "Change the HTML of any part of the site, or add your own."
+---
+
+The HTML is in small files, one for each part of a page:
+
+| In `layout/` | What it is |
+| - | - |
+| `template.html` | The frame around every page |
+| `pages/` | One design per kind of page: `home`, `page`, `article`, `author`, `tag` |
+| `parts/` | Pieces the designs share |
+| `blocks/` | [Blocks](/writing/blocks), such as `list` and `cards` |
+| `media/` | Figures, players and code snippets |
+| `feeds/` | The RSS feed and the sitemap |
+| `new.md` | What `unclank new` starts with |
+
+Run `unclank copy layout/pages/article.html` to change one.
+
+## The template language
+
+| Write | To get |
+| - | - |
+| `{{title}}` | A value, made safe for HTML |
+| `{{{body}}}` | A value that is already HTML |
+| `{{#items}}...{{/items}}` | The contents once for each item, or once if the value is set |
+| `{{^items}}...{{/items}}` | The contents if the value is empty |
+| `{{>parts/byline}}` | Another file from `layout/` |
+| `{{! note }}` | Nothing |
+
+A name that does not exist stops the build, so typing mistakes are found. The
+[template reference](/reference/templates) lists every name.
+
+## Add a block
+
+A file in `layout/blocks/` is a block. This one shows titles only:
+
+```html layout/blocks/titles.html
+<ul>
+{{#items}}
+<li><a href="{{href}}">{{title}}</a></li>
+{{/items}}
+</ul>
+```
+
+Use it in any page with `{{titles posts}}`.
+
+## Add a page design
+
+A file in `layout/pages/` is a design:
+
+```html layout/pages/recipe.html
+<h1>{{title}}</h1>
+<p>Serves {{serves}}</p>
+{{>parts/body}}
+```
+
+`serves` is not a built-in setting, so list it in `site.cfg`. There you can also use the design for a
+whole folder:
+
+```text site.cfg
+fields: serves
+layout.recipes: recipe
+```
+
+```markdown content/recipes/soup.md
+---
+title: Tomato soup
+serves: 4
+---
+```
+
+For a single page, put `layout: recipe` in the page instead.
+
+## Add a script
+
+unclank adds no JavaScript, but you can. Put the script in `content/`, copy the frame with
+`unclank copy layout/template.html`, and add this before `</head>`:
+
+```html
+<script src="/search.js" defer></script>
+```
+
+Without `defer`, the build stops, because the page would wait for the script.

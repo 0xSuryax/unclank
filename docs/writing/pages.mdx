@@ -1,0 +1,68 @@
+---
+title: "Pages and links"
+description: "The settings at the top of a page, and how to link between pages."
+---
+
+A page is a Markdown file with a block of settings at the top:
+
+```markdown content/posts/soup/index.md
+---
+title: Tomato soup
+date: 2026-08-14
+description: Shown in lists, search results and link previews.
+tags: garden, food
+---
+
+The text starts here.
+```
+
+Only `title` is required. A line starting with `#` is a comment. See
+[all page settings](/reference/page-settings).
+
+<Note>
+  The settings look like YAML but are simpler: one `key: value` per line, and commas between several
+  values. A misspelled key stops the build.
+</Note>
+
+## Posts and other pages
+
+A page with a `date` is a post. It uses the `article` design, and appears in the feed if its folder is
+listed under `feeds` in `site.cfg`. A page without a date is a plain page.
+
+## Text
+
+Pages are [CommonMark](https://commonmark.org/help/) with tables, task lists, footnotes,
+strikethrough and automatic links.
+
+```markdown
+Some *emphasis*, some `code` and a footnote.[^1]
+
+[^1]: Shown at the end of the page.
+
+| Leaf | Holds |
+|------|-------|
+| 0    | Vendor |
+```
+
+Start headings at `##`, because the title is already the first-level heading. Do not skip levels.
+
+HTML in a page is passed straight through.
+
+## Links
+
+Link to a page by its `.md` file. Addresses that start with `/` begin at `content/`.
+
+```markdown
+[The next post](../growing-tomatoes/index.md)
+[About me](/about.md)
+[One section](/about.md#contact)
+[Download the data](data.csv)
+```
+
+unclank turns these into the right relative addresses, so the site also works in a subfolder. A link
+to a missing page, file or heading stops the build.
+
+## Contents list
+
+A page with three or more headings gets a list of contents. Change the number with `toc_min` in
+`site.cfg`, or set `toc: true` or `toc: false` on one page. Second and third level headings are listed.
