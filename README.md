@@ -118,3 +118,7 @@ All three run on every push, on Linux, macOS and Windows. Commit messages follow
 
 `defaults/` holds the built-in files and `starter/` what `unclank init` writes. A new file in either
 has to be listed in `src/files.rs`.
+
+## License
+
+[MIT](LICENSE)
